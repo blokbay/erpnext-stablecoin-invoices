@@ -1,6 +1,6 @@
-# Blokbay for ERPNext
+# Blokbay for ERPNext: crypto invoices in USDC and USDT
 
-Stablecoin invoices for ERPNext 15: put a "Pay in USDC/USDT" link on your Sales Invoices and let ERPNext record the payment by itself.
+Stablecoin invoices for ERPNext 15: put a "Pay in USDC/USDT" payment link on your Sales Invoices, accept crypto payments from B2B and international customers straight to your own wallet (non-custodial), and let ERPNext record the payment by itself. Your customer pays from a wallet or an exchange on Ethereum, Solana, Base, Polygon, Arbitrum or BNB Chain.
 
 - **Pay with Blokbay** on a submitted, unpaid Sales Invoice creates a Blokbay invoice with the same customer, lines, taxes and total.
 - The payment link is shown on the form (with a **Pay in USDC/USDT** button), printed in the print format / PDF and added to the email of the invoice.
@@ -88,3 +88,5 @@ bench --site your-site run-tests --app blokbay
 MIT. See `license.txt`.
 
 Blokbay, https://blokbay.com, mail@blokbay.com
+
+Keywords: ERPNext crypto payments, ERPNext USDC, crypto invoice, stablecoin invoice, USDC invoice, USDT invoice, invoice payment link, accept crypto, B2B crypto payments, non-custodial, Web3 invoicing, blockchain invoice, accounts receivable, international payments.
