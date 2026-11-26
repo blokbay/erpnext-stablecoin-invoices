@@ -1,0 +1,29 @@
+[project]
+name = "blokbay"
+authors = [
+    { name = "Blokbay", email = "mail@blokbay.com" }
+]
+description = "Stablecoin invoices for ERPNext: a USDC/USDT payment link on every Sales Invoice, payment recorded automatically"
+requires-python = ">=3.10"
+readme = "README.md"
+license = { text = "MIT" }
+dynamic = ["version"]
+dependencies = [
+    # requests ships with Frappe
+]
+
+[project.urls]
+Homepage = "https://blokbay.com"
+Documentation = "https://blokbay.com/docs/api#invoices"
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=15.0.0,<16.0.0"
+erpnext = ">=15.0.0,<16.0.0"
+
+[tool.ruff]
+line-length = 130
+target-version = "py310"

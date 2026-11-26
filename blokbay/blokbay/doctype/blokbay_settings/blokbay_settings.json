@@ -1,0 +1,107 @@
+{
+ "actions": [],
+ "creation": "2026-11-26 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "connection_section",
+  "api_url",
+  "secret_key",
+  "webhook_secret",
+  "column_break_conn",
+  "webhook_url",
+  "payments_section",
+  "mode_of_payment",
+  "payment_account"
+ ],
+ "fields": [
+  {
+   "fieldname": "connection_section",
+   "fieldtype": "Section Break",
+   "label": "Connection"
+  },
+  {
+   "default": "https://blokbay.com",
+   "description": "Leave https://blokbay.com unless Blokbay tells you otherwise.",
+   "fieldname": "api_url",
+   "fieldtype": "Data",
+   "label": "API URL",
+   "reqd": 1
+  },
+  {
+   "description": "sk_live_... from the Blokbay panel (Payments on your site > API keys).",
+   "fieldname": "secret_key",
+   "fieldtype": "Password",
+   "label": "Secret Key",
+   "length": 200
+  },
+  {
+   "description": "whsec_... from the Blokbay panel (Payments on your site > Webhook).",
+   "fieldname": "webhook_secret",
+   "fieldtype": "Password",
+   "label": "Webhook Signing Secret",
+   "length": 200
+  },
+  {
+   "fieldname": "column_break_conn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "webhook_url",
+   "fieldtype": "Data",
+   "is_virtual": 1,
+   "label": "Webhook URL",
+   "read_only": 1,
+   "description": "Copy this URL into the Blokbay panel (Payments on your site > Webhook). Blokbay calls it when an invoice is paid or voided."
+  },
+  {
+   "fieldname": "payments_section",
+   "fieldtype": "Section Break",
+   "label": "Payments",
+   "description": "On a submitted Sales Invoice, click Pay with Blokbay: the payment link appears on the form, in the print format and in the invoice email. When the customer pays in USDC or USDT, a Payment Entry is created and submitted for the invoice."
+  },
+  {
+   "description": "Used on the Payment Entry created when a Blokbay invoice is paid.",
+   "fieldname": "mode_of_payment",
+   "fieldtype": "Link",
+   "label": "Mode of Payment",
+   "options": "Mode of Payment"
+  },
+  {
+   "description": "Bank or cash account that receives the payments. Empty: the account of the Mode of Payment for the company of the invoice.",
+   "fieldname": "payment_account",
+   "fieldtype": "Link",
+   "label": "Payment Account",
+   "options": "Account"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-26 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Blokbay",
+ "name": "Blokbay Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Accounts Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
