@@ -1,7 +1,7 @@
 app_name = "blokbay"
 app_title = "Blokbay"
 app_publisher = "Blokbay"
-app_description = "Stablecoin invoices for ERPNext: a USDC/USDT payment link on every Sales Invoice, payment recorded automatically"
+app_description = "Stablecoin invoices and a crypto payment gateway for ERPNext: USDC/USDT payment links on Sales Invoices and Payment Requests, payments recorded automatically"
 app_email = "mail@blokbay.com"
 app_license = "mit"
 app_home = "/app/blokbay-settings"

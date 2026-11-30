@@ -7,7 +7,7 @@ import time
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from blokbay import client, invoice
+from blokbay import client, invoice, payments
 
 SECRET = "whsec_" + "a" * 48
 
@@ -67,3 +67,40 @@ class TestBlokbay(FrappeTestCase):
 		si = frappe._dict(name="ACC-SINV-3", total_taxes_and_charges=1000, items=[item("Art", 1, 10000, 10000)])
 		lines = invoice._lines(si, 0, 11000, 11000)
 		self.assertEqual([l["unit_price"] for l in lines], ["10000", "1000"])
+
+	# Payment gateway (1.1.0): Payment Requests.
+	def test_payment_url(self):
+		settings = frappe._dict(api_url="http://127.0.0.1:8945")
+		self.assertTrue(client.valid_payment_url("http://127.0.0.1:8945/pay/gp_abc123def", "gp_abc123def", settings))
+		self.assertFalse(client.valid_payment_url("https://evil.example/pay/gp_abc123def", "gp_abc123def", settings))
+		self.assertFalse(client.valid_payment_url("http://127.0.0.1:8945/pay/gp_other1234", "gp_abc123def", settings))
+		self.assertFalse(client.valid_payment_url("http://127.0.0.1:8945/pay/x", "x", settings))
+
+	def test_link_token(self):
+		token = payments.link_token("ACC-PRQ-2026-00001")
+		self.assertEqual(len(token), 32)
+		self.assertEqual(token, payments.link_token("ACC-PRQ-2026-00001"))
+		self.assertNotEqual(token, payments.link_token("ACC-PRQ-2026-00002"))
+		self.assertTrue(payments._check_token("ACC-PRQ-2026-00001", token))
+		self.assertFalse(payments._check_token("ACC-PRQ-2026-00002", token))
+		self.assertFalse(payments._check_token("ACC-PRQ-2026-00001", None))
+		self.assertIn("pr=ACC-PRQ-2026-00001", payments.checkout_url("ACC-PRQ-2026-00001"))
+
+	def test_gateway_currency_and_minimum(self):
+		payments.validate_currency("EUR")
+		payments.validate_currency("jpy")
+		self.assertRaises(frappe.ValidationError, payments.validate_currency, "INR")
+		payments.validate_minimum("USD", 1)
+		payments.validate_minimum("JPY", 100)
+		self.assertRaises(frappe.ValidationError, payments.validate_minimum, "USD", 0.99)
+		self.assertEqual(payments.amount_str(1234.5, "USD"), "1234.50")
+		self.assertEqual(payments.amount_str(1500, "JPY"), "1500")
+
+	def test_gateway_controller(self):
+		settings = frappe.get_doc("Blokbay Settings")
+		self.assertIn("/api/method/blokbay.payments.checkout?pr=X", settings.get_payment_url(reference_doctype="Payment Request", reference_docname="X"))
+		self.assertRaises(frappe.ValidationError, settings.get_payment_url, reference_doctype="Sales Order", reference_docname="X")
+
+	def test_unknown_payment_event(self):
+		self.assertEqual(payments.handle_event("payment.paid", "not-an-id"), ("unknown payment", 200))
+		self.assertEqual(payments.handle_event("payment.paid", "gp_doesnotexist1"), ("unknown payment", 200))

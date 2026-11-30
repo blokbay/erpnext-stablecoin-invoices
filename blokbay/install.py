@@ -3,7 +3,10 @@
 import frappe
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 
-FIELDS = ["blokbay_section", "blokbay_payment_url", "blokbay_status", "blokbay_column", "blokbay_invoice_id", "blokbay_attempt"]
+FIELDS = {
+	"Sales Invoice": ["blokbay_section", "blokbay_payment_url", "blokbay_status", "blokbay_column", "blokbay_invoice_id", "blokbay_attempt"],
+	"Payment Request": ["blokbay_payment_id", "blokbay_attempt"],
+}
 
 
 def custom_fields():
@@ -57,16 +60,43 @@ def custom_fields():
 				"print_hide": 1,
 				**common,
 			},
-		]
+		],
+		# Payment gateway: the Blokbay payment created when the customer opens the payment link of the Payment Request.
+		"Payment Request": [
+			{
+				"fieldname": "blokbay_payment_id",
+				"label": "Blokbay Payment",
+				"fieldtype": "Data",
+				"insert_after": "payment_url",
+				"print_hide": 1,
+				"search_index": 1,
+				"depends_on": "eval:doc.blokbay_payment_id",
+				**common,
+			},
+			{
+				"fieldname": "blokbay_attempt",
+				"label": "Blokbay Attempts",
+				"fieldtype": "Int",
+				"insert_after": "blokbay_payment_id",
+				"hidden": 1,
+				"print_hide": 1,
+				**common,
+			},
+		],
 	}
 
 
 def after_install():
 	create_custom_fields(custom_fields(), ignore_validate=True, update=True)
+	# Payment Gateway "Blokbay" for Payment Requests and the webshop (only with the Frappe "payments" app, see blokbay.payments).
+	from blokbay.payments import ensure_gateway
+
+	ensure_gateway()
 
 
 def before_uninstall():
-	for fieldname in FIELDS:
-		name = frappe.db.get_value("Custom Field", {"dt": "Sales Invoice", "fieldname": fieldname})
-		if name:
-			frappe.delete_doc("Custom Field", name, ignore_permissions=True, force=True)
+	for doctype, fieldnames in FIELDS.items():
+		for fieldname in fieldnames:
+			name = frappe.db.get_value("Custom Field", {"dt": doctype, "fieldname": fieldname})
+			if name:
+				frappe.delete_doc("Custom Field", name, ignore_permissions=True, force=True)

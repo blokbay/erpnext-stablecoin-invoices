@@ -12,7 +12,9 @@
   "webhook_url",
   "payments_section",
   "mode_of_payment",
-  "payment_account"
+  "payment_account",
+  "gateway_section",
+  "gateway_status"
  ],
  "fields": [
   {
@@ -73,12 +75,25 @@
    "fieldtype": "Link",
    "label": "Payment Account",
    "options": "Account"
+  },
+  {
+   "fieldname": "gateway_section",
+   "fieldtype": "Section Break",
+   "label": "Payment Gateway",
+   "description": "Payment Requests, sales orders and the webshop: create a Payment Gateway Account with the gateway Blokbay and the Bank or Cash account that receives the payments. The payment link of each Payment Request opens the Blokbay payment page; when the customer pays, the Payment Request is paid and its Payment Entry is created and submitted."
+  },
+  {
+   "fieldname": "gateway_status",
+   "fieldtype": "Data",
+   "is_virtual": 1,
+   "label": "Payment Gateway Status",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 0,
  "issingle": 1,
  "links": [],
- "modified": "2026-11-26 10:00:00.000000",
+ "modified": "2026-12-01 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Blokbay",
  "name": "Blokbay Settings",

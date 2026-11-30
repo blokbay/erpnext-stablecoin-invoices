@@ -7,6 +7,8 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import get_url
 
+from blokbay import client, payments
+
 WEBHOOK_PATH = "/api/method/blokbay.api.webhook"
 LOCAL_HOSTS = ("127.0.0.1", "localhost", "[::1]")
 
@@ -15,6 +17,12 @@ class BlokbaySettings(Document):
 	@property
 	def webhook_url(self):
 		return get_url(WEBHOOK_PATH)
+
+	@property
+	def gateway_status(self):
+		if payments.gateway_available():
+			return _("Ready: choose the gateway Blokbay in a Payment Gateway Account.")
+		return _("Install the Frappe payments app to use Blokbay in Payment Requests and the webshop.")
 
 	def validate(self):
 		url = (self.api_url or "").strip().rstrip("/") or "https://blokbay.com"
@@ -35,3 +43,18 @@ class BlokbaySettings(Document):
 
 	def on_update(self):
 		frappe.clear_document_cache(self.doctype, self.name)
+
+	# Controller of the Payment Gateway "Blokbay" (Frappe payments app: a gateway without controller uses "<gateway> Settings").
+	supported_currencies = list(client.CURRENCY_DECIMALS)
+
+	def validate_transaction_currency(self, currency):
+		payments.validate_currency(currency)
+
+	def validate_minimum_transaction_amount(self, currency, amount):
+		payments.validate_minimum(currency, amount)
+
+	def get_payment_url(self, **kwargs):
+		"""Payment link of a Payment Request: a link to this site that starts the Blokbay payment when the customer opens it."""
+		if kwargs.get("reference_doctype") != "Payment Request" or not kwargs.get("reference_docname"):
+			frappe.throw(_("Blokbay payments start from a Payment Request."))
+		return payments.checkout_url(kwargs["reference_docname"])

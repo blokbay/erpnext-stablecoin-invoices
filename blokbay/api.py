@@ -8,7 +8,7 @@ import frappe
 from frappe import _
 from werkzeug.wrappers import Response
 
-from blokbay import client, invoice
+from blokbay import client, invoice, payments
 
 
 @frappe.whitelist(methods=["POST"])
@@ -36,8 +36,9 @@ def _text(message, status=200):
 
 @frappe.whitelist(allow_guest=True, methods=["POST"])
 def webhook():
-	"""Signed webhook from Blokbay: the signature is checked on the raw body, then the invoice is read again from the API
-	(the body is never trusted) and the Sales Invoice changes once (the same event can arrive more than once)."""
+	"""Signed webhook from Blokbay: the signature is checked on the raw body, then the invoice or the payment is read again from the
+	API (the body is never trusted) and the Sales Invoice or the Payment Request changes once (the same event can arrive more than
+	once). invoice.* events: "Pay with Blokbay" on a Sales Invoice; payment.* events: the Blokbay payment gateway (Payment Request)."""
 	raw = frappe.request.get_data(cache=True) or b""
 	header = frappe.request.headers.get("Blokbay-Signature", "")
 	settings = client.get_settings()
@@ -52,6 +53,14 @@ def webhook():
 		return _text("bad payload", 400)
 	if event["type"] == "ping":
 		return _text("pong")
+	if event["type"] in ("payment.paid", "payment.expired"):
+		data = event.get("data") if isinstance(event.get("data"), dict) else {}
+		previous_user = frappe.session.user
+		try:
+			message, status = payments.handle_event(event["type"], data.get("id") or "", settings)
+		finally:
+			frappe.set_user(previous_user)
+		return _text(message, status)
 	if not event["type"].startswith("invoice."):
 		return _text("ignored")
 	data = event.get("data") if isinstance(event.get("data"), dict) else {}

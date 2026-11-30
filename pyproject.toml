@@ -3,7 +3,7 @@ name = "blokbay"
 authors = [
     { name = "Blokbay", email = "mail@blokbay.com" }
 ]
-description = "Stablecoin invoices for ERPNext: a USDC/USDT payment link on every Sales Invoice, payment recorded automatically"
+description = "Stablecoin invoices and a crypto payment gateway for ERPNext: USDC/USDT payment links on Sales Invoices and Payment Requests, payments recorded automatically"
 requires-python = ">=3.10"
 readme = "README.md"
 license = { text = "MIT" }

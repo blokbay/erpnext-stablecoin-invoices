@@ -19,6 +19,7 @@ CURRENCY_DECIMALS = {"USD": 2, "EUR": 2, "GBP": 2, "CHF": 2, "JPY": 0, "CAD": 2,
 LANGS = {"en", "it", "fr", "de", "es", "pt", "ru", "zh", "ja", "hi", "ko", "tr", "id", "ar", "vi", "pl"}
 
 INVOICE_ID_RE = re.compile(r"^inv_[a-z0-9]{6,40}$")
+PAYMENT_ID_RE = re.compile(r"^gp_[a-z0-9]{6,40}$")
 
 
 class BlokbayError(Exception):
@@ -72,6 +73,19 @@ def request(method, path, payload=None, idempotency_key=None, settings=None):
 	if not isinstance(data, dict):
 		raise BlokbayError(_("Unexpected answer from the Blokbay API."), code="bad_answer")
 	return data
+
+
+def valid_payment_url(url, payment_id, settings=None):
+	"""The payment page must be <configured API URL>/pay/<payment id>."""
+	if not PAYMENT_ID_RE.match(payment_id or ""):
+		return False
+	return (url or "") == api_base(settings) + "/pay/" + payment_id
+
+
+def get_payment(payment_id, settings=None):
+	if not PAYMENT_ID_RE.match(payment_id or ""):
+		raise BlokbayError(_("Invalid Blokbay payment id."), code="bad_id")
+	return request("GET", f"/api/v1/payments/{payment_id}", settings=settings)
 
 
 def get_invoice(inv_id, settings=None):
