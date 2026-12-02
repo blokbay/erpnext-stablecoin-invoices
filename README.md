@@ -1,5 +1,7 @@
 # Blokbay for ERPNext: crypto invoices in USDC and USDT, and a crypto payment gateway
 
+> **Decentralized crypto payment gateway** by [Blokbay](https://blokbay.com/crypto-payment-gateway): non-custodial, each payment is settled on the blockchain and goes straight to your own wallet, never to a Blokbay wallet. The 1% fee is withheld in the same transaction.
+
 Stablecoin invoices and crypto payments for ERPNext 15: put a "Pay in USDC/USDT" payment link on your Sales Invoices, add Blokbay as a **Payment Gateway** for Payment Requests, sales orders and the webshop, accept crypto payments from B2B and international customers straight to your own wallet (non-custodial), and let ERPNext record the payment by itself. Your customer pays from a wallet or an exchange on Ethereum, Solana, Base, Polygon, Arbitrum or BNB Chain. Blokbay keeps 1% of each payment; there is no monthly fee.
 
 **Stablecoin invoices** (Sales Invoice):
