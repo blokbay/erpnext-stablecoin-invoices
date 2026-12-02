@@ -53,10 +53,13 @@ Update from 1.0.0: `bench update --apps blokbay` (or `git pull` in `apps/blokbay
 ## Setup
 
 1. Open **Blokbay Settings** (search bar, or `/app/blokbay-settings`).
-2. Paste the secret key and the webhook signing secret. Leave the API URL at `https://blokbay.com`.
+2. Click **Connect with Blokbay** (sign in to Blokbay or create your account, confirm the wallet, come back): the secret key and the webhook are set up for you. Or enter a wallet address and your email under **Or start with just a wallet**: Blokbay creates your account (never touching an existing one). A **Status** panel shows the keys, the wallet, the payment notifications and the last payment. Only a System Manager can start or complete the connection (CSRF token of Frappe, one-time random state, PKCE).
+   If you prefer to do it by hand, open **Advanced settings: API keys (for developers)**, paste the secret key and the webhook signing secret and leave the API URL at `https://blokbay.com`.
 3. Choose the **Mode of Payment** and, if you want, the **Payment Account** (bank or cash) used for the Payment Entries.
-4. Copy the **Webhook URL** shown on the page (`https://<your-site>/api/method/blokbay.api.webhook`) into the Blokbay panel (Payments on your site > Webhook). Your site must be reachable over https.
+4. Only for manual keys: copy the **Webhook URL** shown on the page (`https://<your-site>/api/method/blokbay.api.webhook`) into the Blokbay panel (Payments on your site > Webhook). Your site must be reachable over https.
 5. Click **Test Connection**.
+
+The update to 1.2.0 adds three hidden fields to Blokbay Settings (`bench --site your-site migrate`).
 
 ## Use
 

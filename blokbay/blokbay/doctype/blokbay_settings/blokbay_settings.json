@@ -4,6 +4,7 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "connect_html",
   "connection_section",
   "api_url",
   "secret_key",
@@ -14,13 +15,23 @@
   "mode_of_payment",
   "payment_account",
   "gateway_section",
-  "gateway_status"
+  "gateway_status",
+  "connected_email",
+  "webhook_seen",
+  "coins"
  ],
  "fields": [
   {
+   "fieldname": "connect_html",
+   "fieldtype": "HTML",
+   "label": "Connect with Blokbay"
+  },
+  {
    "fieldname": "connection_section",
    "fieldtype": "Section Break",
-   "label": "Connection"
+   "label": "Advanced settings: API keys (for developers)",
+   "collapsible": 1,
+   "description": "These fields are filled in automatically when you connect. Paste keys by hand only if you manage them yourself."
   },
   {
    "default": "https://blokbay.com",
@@ -88,12 +99,36 @@
    "is_virtual": 1,
    "label": "Payment Gateway Status",
    "read_only": 1
+  },
+  {
+   "fieldname": "connected_email",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Connected Blokbay account",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "webhook_seen",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Last signed event",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "coins",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Coins of the account",
+   "no_copy": 1,
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 0,
  "issingle": 1,
  "links": [],
- "modified": "2026-12-01 10:00:00.000000",
+ "modified": "2026-12-02 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Blokbay",
  "name": "Blokbay Settings",
