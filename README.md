@@ -98,6 +98,16 @@ The amount is the amount of the Payment Request, in its currency; the payment is
 
 Each item is sent with its net amount (discounts included) and the taxes as one line, so the Blokbay total is exactly the ERPNext total (rounded total when rounding is on). A partly paid invoice is sent as one line with the balance. Texts are cleaned of web addresses, which the API refuses.
 
+## Test mode
+
+In the Blokbay dashboard ([Payments on your site](https://blokbay.com/dashboard/gateway)) turn on Test mode. It is off by default and turns off on its own after 24 hours. While it is on, the payments your site creates are test payments: the payment page says TEST, shows no address or QR code and has a "Simulate payment" button, which sends your site the usual payment.paid webhook with "test": true. No money moves and no fee is charged.
+
+Warning: while test mode is on, real orders on your site can also be marked as paid without any payment. Turn it off before you go back to real sales.
+
+Test mode covers the payments created with your API keys and payment links; Split payments and invoices stay real payments.
+
+A real payment of 1 USD with USDC on Polygon or Base also stays available, for a few cents of network fee.
+
 ## Security
 
 - The secret key and webhook secret are stored as Password fields and used only on the server.
